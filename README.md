@@ -70,14 +70,24 @@ By default, Polyscan scans recognized source-file extensions. Use `--all` to inc
 
 ### Jobwatch
 
-Check configured sources without writing output, then run a scan:
+Run a one-off scan or keep the watcher alive with a state file that remembers seen postings and last-fetch times:
 
 ```bash
 python3 scripts/job-watcher/jobwatch.py --config scripts/job-watcher/config.yaml --check
 python3 scripts/job-watcher/jobwatch.py --config scripts/job-watcher/config.yaml
+python3 scripts/job-watcher/jobwatch.py --config scripts/job-watcher/config.yaml --out-dir ~/job-leads
 ```
 
-Use `--dry-run` to preview new matches, `--watch 15` to repeat every 15 minutes, or `--only RemoteOK` to check selected sources. Review [`config.yaml`](scripts/job-watcher/config.yaml) to set keywords, exclusions, sources, output and state paths, and optional `ntfy` notifications. The regional board entries currently use example URLs; replace them with real board URLs and tune their link patterns before relying on them. Output and state paths are relative to the config file.
+For a cron-managed setup, install the watcher from the script directory:
+
+```bash
+cd scripts/job-watcher
+./install-cron.sh                       # 08:00 and 18:00, saves into ~/job-leads
+./install-cron.sh --hours 7,19 --out-dir /data/leads
+./install-cron.sh --dry-run
+```
+
+Each run writes a fresh Markdown file named like `jobs_<timestamp>.md` in the selected output directory and keeps a log in `jobwatch.log`; the state file next to the config (`.jobwatch_state.json`) tracks seen job keys and stops duplicates for 120 days. Use `--dry-run` to preview new matches, `--watch 15` to repeat every 15 minutes, or `--only RemoteOK` to check selected sources. Review [`config.yaml`](scripts/job-watcher/config.yaml) to set keywords, exclusions, sources, output and state paths, and optional `ntfy` notifications. The regional board entries currently use example URLs; replace them with real board URLs and tune their link patterns before relying on them. Output and state paths are relative to the config file unless you override them with `--out-dir`.
 
 ### Landrop
 
