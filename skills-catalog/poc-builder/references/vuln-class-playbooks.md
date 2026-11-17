@@ -41,4 +41,4 @@ Quick-reference for Stage 1 (what does "success" mean for this bug class) and St
 
 ## Mobile (Android/iOS)
 
-If the finding is Android-specific and goes deeper than building a single PoC (manifest exposure, WebView/JS bridge, IPC/deep-link, native lib), prefer Deon's dedicated `android-apk-skills` set for the analysis pipeline — this skill's playbook here is for producing one targeted PoC once the bug is already identified, not for the broader bug-hunting pass.
+If the finding is Android-specific and goes deeper than building a single PoC (manifest exposure, WebView/JS bridge, IPC/deep-link, native lib), prefer the repository's Android bug-hunt skillset for the analysis pipeline — this skill's playbook here is for producing one targeted PoC once the bug is already identified, not for the broader bug-hunting pass.

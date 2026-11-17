@@ -38,4 +38,4 @@ Confidence: low | medium | high
 Set `status` to `LIKELY-TP`, `NEEDS-HUMAN` or `DISMISSED`; set `confidence`; put the one-line reason in `note`. For `DISMISSED`, the reason is mandatory.
 
 ## dismissals.md entry (when the reason will recur)
-`- D-007 | 2026-10-20 | pattern: string-built SQL in admin export | reason: value is cast with absint() at all three call sites | evidence: export.php:31,58,90 | source: triage`
+`- D-007 | 2025-01-15 | pattern: string-built SQL in admin export | reason: value is cast with absint() at all three call sites | evidence: export.php:31,58,90 | source: triage`

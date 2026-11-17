@@ -35,12 +35,12 @@ Append-only. One line per completed task, oldest first. Never rewrite or delete 
 
 Example:
 ```
-2026-11-03 14:02 UTC | bug-reviewer | started | scope: com.example.app/ui
-2026-11-03 14:15 UTC | bug-reviewer | completed | 7 candidate findings -> findings/bug-raw.md
-2026-11-03 14:16 UTC | security-reviewer | started | scope: com.example.app
-2026-11-03 14:40 UTC | security-reviewer | completed | 11 candidate findings -> findings/security-raw.md
-2026-11-03 14:41 UTC | issue-triage | started | input: 3 raw findings files, 24 candidates
-2026-11-03 14:50 UTC | issue-triage | completed | 16 candidates after dedupe -> findings/triaged.md
+2025-01-15 14:02 UTC | bug-reviewer | started | scope: com.example.app/ui
+2025-01-15 14:15 UTC | bug-reviewer | completed | 7 candidate findings -> findings/bug-raw.md
+2025-01-15 14:16 UTC | security-reviewer | started | scope: com.example.app
+2025-01-15 14:40 UTC | security-reviewer | completed | 11 candidate findings -> findings/security-raw.md
+2025-01-15 14:41 UTC | issue-triage | started | input: 3 raw findings files, 24 candidates
+2025-01-15 14:50 UTC | issue-triage | completed | 16 candidates after dedupe -> findings/triaged.md
 ```
 
 `event` is one of: `started`, `completed`, `blocked`, `skipped`. Use `blocked` when a stage can't proceed (e.g. verifier can't reach a code path) and say why in `detail`.

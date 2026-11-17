@@ -46,7 +46,7 @@ audit/
 
 ## Log entry format (append only)
 ```
-#014 | 2026-10-20T12:03Z | attack-surface-mapper | P1.3
+#014 | 2025-01-15T12:03Z | attack-surface-mapper | P1.3
 did:    inventoried HTTP routes and WP ajax/REST hooks (127 entry points)
 files:  audit/attack-surface.md (routes table), includes/ajax.php, includes/rest.php
 result: DONE (3 routes unclear; flagged for human)

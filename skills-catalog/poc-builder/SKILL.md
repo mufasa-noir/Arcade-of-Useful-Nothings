@@ -31,19 +31,19 @@ Checkpoints 1–3 only apply once sub-agents are actually in play — if Stage 3
 
 ### 0. Scope & authorization (one line, don't belabor it)
 
-Note in the task log what makes this target in-scope — Deon's own bug bounty program target, a CVE being reproduced in a lab/environment he controls, a CTF, or research he has explicit permission for. This is a one-line confirmation, not an interrogation. If a request is genuinely ambiguous about whether the target is something Deon is authorized to test (e.g. it names a specific live third-party production system with no bounty/authorization context), ask before proceeding rather than assuming.
+Note in the task log what makes this target in-scope — the user's own bug bounty program target, a CVE being reproduced in a lab/environment they control, a CTF, or research they have explicit permission for. This is a one-line confirmation, not an interrogation. If a request is genuinely ambiguous about whether the target is authorized (e.g. it names a specific live third-party production system with no bounty/authorization context), ask before proceeding rather than assuming.
 
 ### 1. Intake — parse the spec
 
 The spec is the contract everything else gets checked against. Write it to `spec.md` before doing anything else.
 
-- **If Deon supplies a write-up or description**: extract the vuln class, affected component/version, preconditions, the vulnerable code path or primitive, and — critically — what **success** looks like (crash with specific signal? RCE with proof of code exec? auth bypass reaching a specific resource? info leak of a specific value? a specific output/state change?). If "success" isn't stated, infer the most natural one for the bug class and state the assumption.
-- **If only a CVE ID or a short description is given**: pull the public advisory / NVD entry / vendor bulletin / existing public analysis to fill in the same fields. Ask Deon only for what can't be found publicly — usually access to a target/lab instance, a specific binary, a source checkout, or firmware image.
+- **If the user supplies a write-up or description**: extract the vuln class, affected component/version, preconditions, the vulnerable code path or primitive, and — critically — what **success** looks like (crash with specific signal? RCE with proof of code exec? auth bypass reaching a specific resource? info leak of a specific value? a specific output/state change?). If "success" isn't stated, infer the most natural one for the bug class and state the assumption.
+- **If only a CVE ID or a short description is given**: pull the public advisory / NVD entry / vendor bulletin / existing public analysis to fill in the same fields. Ask the user only for what can't be found publicly — usually access to a target/lab instance, a specific binary, a source checkout, or firmware image.
 - Consult `references/vuln-class-playbooks.md` for what "done" typically looks like and what parameters typically matter for the bug's class — this directly feeds Stage 4's decomposition.
 
 ### 2. Environment check
 
-Default assumption: **the lab/target already exists and is reachable** — Deon will point to it or have it running. Verify reachability (or compilability, or flashability) first.
+Default assumption: **the lab/target already exists and is reachable** — the user will point to it or have it running. Verify reachability (or compilability, or flashability) first.
 
 - If it's not there and nothing in the request says to build one, ask once rather than assuming — standing up a lab can mean compiling a specific vulnerable version, pulling a container image, or flashing a device, and that's worth confirming rather than guessing at.
 - If asked to build the lab: do it, and log every step (versions pinned, build flags, how it was launched) in `task-log.md` — this is also reporting on the environment half of the repro, in case someone else needs to reproduce it later.

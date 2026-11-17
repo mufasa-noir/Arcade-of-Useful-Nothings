@@ -5,14 +5,10 @@ max_age_days: 14        # ignore postings older than this (when the board gives 
 workers: 6              # sources fetched in parallel
 
 search:
-  # A posting matches if ANY keyword hits. Title hits rank higher than description hits.
+  # Example starter terms; replace these with the roles you want to find.
   keywords:
-    - security engineer
-    - penetration tester
-    - application security
-    - firmware
-    - embedded
-    - hardware security
+    - software engineer
+    - software developer
   # Dropped if any of these appear in the TITLE
   exclude:
     - sales
@@ -50,26 +46,19 @@ sources:
   # ---- Telegram public channels (web preview must be enabled: t.me/s/<channel> opens in a browser) ----
   - {name: Telegram example, type: telegram, channel: replace_with_channel_name, enabled: false}
 
-  # ---- Company career boards via ATS APIs: the earliest place roles appear ----
-  # Replace with the companies you want. The token is the slug in the careers URL:
+  # ---- Company career boards via ATS APIs ----
+  # Add company slugs from their career URLs:
   #   boards.greenhouse.io/<token>   jobs.lever.co/<token>   jobs.ashbyhq.com/<token>
-  - {name: Greenhouse companies, type: greenhouse, companies: [cloudflare, gitlab]}
-  - {name: Lever companies, type: lever, companies: [palantir]}
-  - {name: Ashby companies, type: ashby, companies: [openai]}
+  - {name: Greenhouse companies, type: greenhouse, companies: []}
+  - {name: Lever companies, type: lever, companies: []}
+  - {name: Ashby companies, type: ashby, companies: []}
 
-  # ---- Regional boards: generic link scraper ----
-  # No API, so these scrape HTML and respect robots.txt. URL patterns are best guesses:
-  # run `python jobwatch.py --check --only "BrighterMonday"` and adjust link_pattern if you get 0 items.
-  - name: BrighterMonday
+  # ---- Example HTML board: replace the URL and pattern, then enable ----
+  - name: Example job board
     type: html_links
     url: https://example.com/jobs
     link_pattern: "/listings/"
-    enabled: true
-  - name: MyJobMag
-    type: html_links
-    url: https://example.com/jobs
-    link_pattern: "/job/"
-    enabled: true
+    enabled: false
 
   # ---- CSS-selector scraper for any other board ----
   # - name: Some Board
