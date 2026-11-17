@@ -1,0 +1,34 @@
+# triage settings. Everything is optional; anything you leave out uses the built-in default.
+# Folder jobwatch saves into. Triage writes into its "triage" sub-folder (apply-today.md, tracker.csv,
+# history/, cache/), so the cron entry from install-cron.sh keeps the two tools' files apart.
+input_dir: ~/job-leads
+triage_dir: triage
+
+top: 5                  # max open leads in the queue (refilled up to this number each run)
+per_platform: 2         # max queued per platform
+min_hourly_pay: 0       # drop leads whose stated hourly pay tops out below this (unknown pay is kept)
+lookback_days: 30       # only read jobwatch files saved within this many days
+follow_up_days: 7       # days after "applied" before a follow-up shows as due
+keep_history: true      # also save triage/history/apply_<timestamp>.md whenever new leads are queued
+
+# Add platforms unavailable in your location; none are excluded by default.
+unavailable_platforms: []
+include_platforms: []    # platforms to un-hide permanently
+exclude_platforms: []    # platforms to always hide
+
+# ---- Ranking ----
+# Score = keywords (0-8) + freshness (0-10) + hourly pay (0-10) + platform bonus + profile bonus.
+priority_platforms: {}    # optional score bonuses by platform
+profile_weights: {}       # optional score bonuses by matched jobwatch profile
+
+# ---- Tips: what you need to apply (read from each queued role's page, cached for 7 days) ----
+tips: true
+tips_hosts: [aitrainer.work]
+# Optional candidate details; leave blank to avoid personalized mismatch flags.
+me:
+  education: ""             # none | bachelor-in-progress | bachelor | master | phd
+  years_experience: null    # professional years of experience
+  languages: []
+  skills: []
+bring_by_profile: {}        # optional items to bring, keyed by jobwatch profile name
+portfolio: []                         # links to mention on every lead, e.g. [github.com/you, medium.com/@you]
